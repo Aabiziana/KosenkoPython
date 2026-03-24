@@ -1,0 +1,22 @@
+[
+  {
+    "_id": { "$oid": "67e000000000000000000004" },
+    "lastname": "Иванов",
+    "firstname": "Иван",
+    "patronymic": "Иванович",
+    "position": { "$oid": "6829e7a30998da7a7a70c0a6" },
+    "department": { "$oid": "67e000000000000000000001" },
+    "hire_date": { "$date": "2020-01-15T00:00:00.000Z" },
+    "personnel_number": "001"
+  },
+  {
+    "_id": { "$oid": "67e000000000000000000005" },
+    "lastname": "Петров",
+    "firstname": "Петр",
+    "patronymic": "Петрович",
+    "position": { "$oid": "6829e7a30998da7a7a70c0a8" },
+    "department": { "$oid": "67e000000000000000000002" },
+    "hire_date": { "$date": "2021-03-10T00:00:00.000Z" },
+    "personnel_number": "002"
+  }
+]

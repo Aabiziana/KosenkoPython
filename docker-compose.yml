@@ -1,0 +1,55 @@
+services:
+  mongodb:
+    image: mongo:7
+    container_name: proxy_mongodb
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo_data:/data/db
+    networks:
+      - app_network
+
+  backend:
+    image: python:3.11-slim
+    container_name: proxy_backend
+    working_dir: /app
+    volumes:
+      - ./backend:/app
+    environment:
+      MONGO_URI: mongodb://mongodb:27017/
+      MONGO_DB_NAME: mydatabase
+      FLASK_HOST: 0.0.0.0
+      FLASK_PORT: 5001
+      FLASK_DEBUG: 1
+    command: sh -c "pip install -r requirements.txt && python main.py"
+    ports:
+      - "5001:5001"
+    depends_on:
+      - mongodb
+    networks:
+      - app_network
+
+  frontend:
+    image: node:20
+    container_name: proxy_frontend
+    working_dir: /app
+    user: "node"
+    volumes:
+      - ./frontend:/app
+    environment:
+      CHOKIDAR_USEPOLLING: "true"
+      VUE_APP_API_BASE_URL: "http://localhost:5001/api/"
+    command: sh -c "npm install && npx vue-cli-service serve --host 0.0.0.0 --port 8080"
+    ports:
+      - "8080:8080"
+    depends_on:
+      - backend
+    networks:
+      - app_network
+
+volumes:
+  mongo_data:
+
+networks:
+  app_network:
+    driver: bridge

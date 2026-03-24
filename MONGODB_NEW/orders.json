@@ -1,0 +1,16 @@
+[
+  {
+    "_id": { "$oid": "67e000000000000000000006" },
+    "number": "001",
+    "date": { "$date": "2025-03-24T00:00:00.000Z" },
+    "organization": { "$oid": "6829f4c70998da7a7a70c0ab" },
+    "order_type": "transfer"
+  },
+  {
+    "_id": { "$oid": "67e000000000000000000007" },
+    "number": "002",
+    "date": { "$date": "2025-03-25T00:00:00.000Z" },
+    "organization": { "$oid": "6829f4c70998da7a7a70c0ab" },
+    "order_type": "relocation"
+  }
+]
