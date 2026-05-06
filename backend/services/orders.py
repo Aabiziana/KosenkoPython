@@ -26,33 +26,30 @@ class OrderService:
                 "number",
                 "date",
                 "organization",
-                "order_type",
                 "employee",
                 "old_position",
                 "new_position",
                 "old_department",
                 "new_department",
-                "effective_date",
+                "transfer_date",
                 "reason"
             ]
         )
         self.error_handler.validate_string_field(data["number"], "number")
         self.error_handler.validate_date_field(data["date"], "date")
         self.error_handler.validate_object_id(data["organization"])
-        self.error_handler.validate_string_field(data["order_type"], "order_type")
         self.error_handler.validate_object_id(data["employee"])
         self.error_handler.validate_object_id(data["old_position"])
         self.error_handler.validate_object_id(data["new_position"])
         self.error_handler.validate_object_id(data["old_department"])
         self.error_handler.validate_object_id(data["new_department"])
-        self.error_handler.validate_date_field(data["effective_date"], "effective_date")
+        self.error_handler.validate_date_field(data["transfer_date"], "transfer_date")
         self.error_handler.validate_string_field(data["reason"], "reason")
 
         order = {
             "number": data["number"].strip(),
             "date": datetime.strptime(data["date"].strip(), "%Y-%m-%d"),
-            "organization": ObjectId(data["organization"]),
-            "order_type": data["order_type"].strip()
+            "organization": ObjectId(data["organization"])
         }
         result = self.orders_repository.insert(order)
 
@@ -63,7 +60,7 @@ class OrderService:
             "new_position": ObjectId(data["new_position"]),
             "old_department": ObjectId(data["old_department"]),
             "new_department": ObjectId(data["new_department"]),
-            "effective_date": datetime.strptime(data["effective_date"].strip(), "%Y-%m-%d"),
+            "transfer_date": datetime.strptime(data["transfer_date"].strip(), "%Y-%m-%d"),
             "reason": data["reason"].strip()
         }
         detail_result = self.order_details_repository.insert(order_detail)
@@ -77,13 +74,12 @@ class OrderService:
                 "number",
                 "date",
                 "organization",
-                "order_type",
                 "employee",
                 "old_position",
                 "new_position",
                 "old_department",
                 "new_department",
-                "effective_date",
+                "transfer_date",
                 "reason"
             ]
         )
@@ -91,21 +87,19 @@ class OrderService:
         self.error_handler.validate_string_field(data["number"], "number")
         self.error_handler.validate_date_field(data["date"], "date")
         self.error_handler.validate_object_id(data["organization"])
-        self.error_handler.validate_string_field(data["order_type"], "order_type")
         self.error_handler.validate_object_id(data["employee"])
         self.error_handler.validate_object_id(data["old_position"])
         self.error_handler.validate_object_id(data["new_position"])
         self.error_handler.validate_object_id(data["old_department"])
         self.error_handler.validate_object_id(data["new_department"])
-        self.error_handler.validate_date_field(data["effective_date"], "effective_date")
+        self.error_handler.validate_date_field(data["transfer_date"], "transfer_date")
         self.error_handler.validate_string_field(data["reason"], "reason")
 
         id = ObjectId(data["_id"])
         order = {
             "number": data["number"].strip(),
             "date": datetime.strptime(data["date"].strip(), "%Y-%m-%d"),
-            "organization": ObjectId(data["organization"]),
-            "order_type": data["order_type"].strip()
+            "organization": ObjectId(data["organization"])
         }
         self.orders_repository.replace(id, order)
 
@@ -115,7 +109,7 @@ class OrderService:
             "new_position": ObjectId(data["new_position"]),
             "old_department": ObjectId(data["old_department"]),
             "new_department": ObjectId(data["new_department"]),
-            "effective_date": datetime.strptime(data["effective_date"].strip(), "%Y-%m-%d"),
+            "transfer_date": datetime.strptime(data["transfer_date"].strip(), "%Y-%m-%d"),
             "reason": data["reason"].strip()
         }
         result = self.order_details_repository.replace(id, order_detail)

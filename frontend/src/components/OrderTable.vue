@@ -5,7 +5,6 @@
         <th>Номер</th>
         <th>Дата</th>
         <th>Организация</th>
-        <th>Тип</th>
         <th>Действия</th>
       </tr>
     </thead>
@@ -14,7 +13,6 @@
         <td>{{ order.number }}</td>
         <td>{{ fmt(order.date) }}</td>
         <td>{{ order.organization?.title || '-' }}</td>
-        <td>{{ order.order_type }}</td>
         <td>
           <button class="btn btn-sm btn-warning me-2" @click.stop="$router.push(`/orders/${order._id}`)">Открыть</button>
           <button class="btn btn-sm btn-danger" @click.stop="$emit('delete', order._id)">Удалить</button>

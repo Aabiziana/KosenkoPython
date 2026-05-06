@@ -76,13 +76,12 @@ class OrderRepository:
                 "number": 1,
                 "date": {"$dateToString": {"format": "%Y-%m-%d", "date": "$date"}},
                 "organization": 1,
-                "order_type": 1,
                 "employee": 1,
                 "old_position": 1,
                 "new_position": 1,
                 "old_department": 1,
                 "new_department": 1,
-                "effective_date": {"$dateToString": {"format": "%Y-%m-%d", "date": "$details.effective_date"}},
+                "transfer_date": {"$dateToString": {"format": "%Y-%m-%d", "date": "$details.transfer_date"}},
                 "reason": "$details.reason"
             }}
         ]))[0]

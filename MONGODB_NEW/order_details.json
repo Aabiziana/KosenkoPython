@@ -6,7 +6,7 @@
     "new_position": { "$oid": "6829e7a30998da7a7a70c0a6" },
     "old_department": { "$oid": "67e000000000000000000001" },
     "new_department": { "$oid": "67e000000000000000000002" },
-    "effective_date": { "$date": "2025-04-01T00:00:00.000Z" },
+    "transfer_date": { "$date": "2025-04-01T00:00:00.000Z" },
     "reason": "по собственному желанию"
   },
   {
@@ -16,7 +16,7 @@
     "new_position": { "$oid": "6829e7a30998da7a7a70c0a7" },
     "old_department": { "$oid": "67e000000000000000000002" },
     "new_department": { "$oid": "67e000000000000000000003" },
-    "effective_date": { "$date": "2025-04-10T00:00:00.000Z" },
+    "transfer_date": { "$date": "2025-04-10T00:00:00.000Z" },
     "reason": "служебная необходимость"
   }
 ]
